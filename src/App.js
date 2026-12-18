@@ -846,30 +846,35 @@ const projects = [
   },
   {
     name: "Absensi Profitera Mobile",
+    badge: "Company Project",
     desc: "Mobile attendance app built with React Native for PT Asaba. Handles employee check-in/check-out with real-time data sync.",
     tech: ["React Native", "REST API", "Android", "iOS"],
     link: "#",
   },
   {
     name: "SPIR Paperless",
+    badge: "Company Project",
     desc: "Digital SPIR (Surat Perintah Ijin Risiko) system to replace paper-based workflows — built for internal operational use at PT Asaba.",
     tech: ["React Native", "React JS", "REST API"],
     link: "#",
   },
   {
     name: "HP x Samafitro MCO Web",
+    badge: "Company Project",
     desc: "Web application built for HP and Samafitro's Managed Contract Operations, streamlining contract monitoring and reporting.",
     tech: ["React JS", "REST API", "Web"],
     link: "#",
   },
   {
     name: "Warehouse Management System",
+    badge: "Company Project",
     desc: "Mobile WMS for PT Triputra Agro Persada Tbk — stock keeping and daily reporting with full offline capability using Realm database.",
     tech: ["React Native", "Realm", "Offline-first"],
     link: "#",
   },
   {
     name: "Smart Shrimp Marketplace",
+    badge: "Company Project",
     desc: "Mobile marketplace app for PT Central Proteina Prima with integrated Midtrans payment SDK for seamless transactions.",
     tech: ["React Native", "Midtrans SDK", "REST API"],
     link: "#",
@@ -1272,6 +1277,11 @@ export default function App() {
                 <a href={p.link} className="project-item" key={p.name}>
                   <div>
                     <div className="project-num">0{i + 1}</div>
+                    {p.badge && (
+                      <div className="solo-badge" style={{ marginTop: 10 }}>
+                        ✦ {p.badge}
+                      </div>
+                    )}
                     <div className="project-name">{p.name}</div>
                     <div className="project-desc">{p.desc}</div>
                     <div className="project-tech">
