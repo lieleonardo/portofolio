@@ -799,6 +799,40 @@ const skills = [
 
 const projects = [
   {
+    name: "FinanceAI",
+    desc: "Aplikasi keuangan Android yang 100% lokal (tanpa akun & cloud): catat dalam hitungan detik dengan numpad besar, scan struk, tagihan berulang, laporan & widget, backup satu file, plus asisten AI Gemini dan teman hewan virtual. Dibangun dengan React Native tanpa Expo.",
+    tech: ["React Native", "TypeScript", "SQLite", "Gemini AI", "Android Widget"],
+    link: "https://github.com/lieleonardo/portofolio/releases/download/Downloads/FinanceAI-1.5.apk",
+    solo: true,
+    screenshots: [
+      `${process.env.PUBLIC_URL}/screenshots/financeai-dashboard.png`,
+      `${process.env.PUBLIC_URL}/screenshots/financeai-catat.png`,
+      `${process.env.PUBLIC_URL}/screenshots/financeai-laporan.png`,
+    ],
+  },
+  {
+    name: "Food & Macro Tracker",
+    desc: "Pelacak makanan & makronutrisi harian: foto makanan dideteksi AI, koreksi porsi, target kalori-macro dengan kalkulator BMR/TDEE, rekap streak, catatan air & workout, ekspor PDF/CSV, dan Ask AI yang menjawab memakai data asli 7 hari terakhir. Semua data tersimpan lokal di SQLite.",
+    tech: ["React Native", "TypeScript", "SQLite", "Gemini AI", "Offline-first"],
+    link: "https://github.com/lieleonardo/portofolio/releases/download/Downloads/FoodMacroTracker-1.4.apk",
+    solo: true,
+    screenshots: [
+      `${process.env.PUBLIC_URL}/screenshots/foodmacro-dashboard.png`,
+      `${process.env.PUBLIC_URL}/screenshots/foodmacro-food.png`,
+      `${process.env.PUBLIC_URL}/screenshots/foodmacro-askai.png`,
+    ],
+  },
+  {
+    name: "WMS Mobile",
+    desc: "Aplikasi operasional gudang berbasis Next.js di atas iDempiere: picking, transfer, packing, shipment, putaway, movement, dan enquiry stok. UI scan-first untuk perangkat genggam, antrian offline dengan sinkronisasi otomatis, dan berjalan sebagai PWA.",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "iDempiere REST"],
+    badge: "Company Project",
+    screenshots: [
+      `${process.env.PUBLIC_URL}/screenshots/wms-login.png`,
+      `${process.env.PUBLIC_URL}/screenshots/wms-dashboard.png`,
+    ],
+  },
+  {
     name: "Kalender Tiongkok",
     desc: "Kalender & widget kalender dengan fitur catatan harian dan konversi ulang tahun dari kalender nasional ke kalender Tiongkok. Data tersimpan secara lokal dengan dukungan backup & import.",
     tech: ["React Native", "Android", "Widget", "Local Storage"],
@@ -1190,14 +1224,14 @@ export default function App() {
           <h2 className="section-title">Selected work.</h2>
           <div className="projects-list">
             {projects.map((p, i) =>
-              p.solo ? (
+              p.solo || p.screenshots?.length ? (
                 <div className="project-item solo-project" key={p.name}>
                   <div className="solo-project-inner">
 
                     {/* Kolom kiri: info */}
                     <div>
                       <div className="project-num">0{i + 1}</div>
-                      <div className="solo-badge">✦ Solo Project</div>
+                      <div className="solo-badge">✦ {p.badge ?? 'Solo Project'}</div>
                       <div className="project-name">{p.name}</div>
                       <div className="project-desc">{p.desc}</div>
                       <div className="project-tech">
@@ -1206,20 +1240,22 @@ export default function App() {
                         ))}
                       </div>
 
-                      <a
-                        href={p.link}
-                        className="solo-download"
-                        download
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ↓ Download APK
-                      </a>
+                      {p.link && (
+                        <a
+                          href={p.link}
+                          className="solo-download"
+                          download
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          ↓ Download APK
+                        </a>
+                      )}
                     </div>
 
                     {/* Kolom kanan: screenshots */}
                     <div className="solo-screenshots">
-                      {p.screenshots.map((src, si) => (
+                      {(p.screenshots ?? []).map((src, si) => (
                         <img
                           key={si}
                           src={src}
